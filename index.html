@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus & Gym Lock Timer — Swastik Sambhu Panda</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. PASSWORD GATE -->
+  <section id="lock-screen" class="screen active">
+    <div class="card lock-card">
+      <div class="user-name-banner">SWASTIK SAMBHU PANDA</div>
+      <div class="lock-icon">🔒</div>
+      <h1>FOCUS LOCK</h1>
+      <p class="subtitle">Enter your passcode to unlock Study & Gym Timer</p>
+
+      <form id="login-form">
+        <input type="password" id="passcode-input" placeholder="Enter Passcode (default: 1234)" required autofocus />
+        <button type="submit" class="btn primary-btn">Unlock</button>
+      </form>
+      <p id="login-error" class="error-text"></p>
+
+      <details class="change-pass-box">
+        <summary>Change Passcode</summary>
+        <div class="change-pass-fields">
+          <input type="password" id="old-pass" placeholder="Current Passcode" />
+          <input type="password" id="new-pass" placeholder="New Passcode" />
+          <button type="button" id="save-pass-btn" class="btn secondary-btn">Save New Passcode</button>
+          <p id="pass-msg" class="info-text"></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 2. DASHBOARD -->
+  <section id="dashboard-screen" class="screen">
+    <header class="topbar">
+      <div class="brand">⚡ LOCK-IN TIMER</div>
+      <button id="lock-now-btn" class="btn ghost-btn">Lock App</button>
+    </header>
+
+    <main class="container">
+      <!-- Main Mode Switch -->
+      <div class="mode-switch">
+        <button class="mode-btn active" data-mode="study">📚 Study Mode</button>
+        <button class="mode-btn" data-mode="gym">🏋️ Gym Mode</button>
+      </div>
+
+      <!-- STUDY PANEL -->
+      <div id="study-panel" class="panel active">
+        <label class="field-label">Subject / Chapter:</label>
+        <div id="study-chips" class="chip-row"></div>
+
+        <label class="field-label" for="study-input">Focus Topic / Goal</label>
+        <input type="text" id="study-input" class="text-input" value="Physics - Rotational Motion" placeholder="Write subject or chapter..." />
+      </div>
+
+      <!-- GYM PANEL -->
+      <div id="gym-panel" class="panel">
+        <label class="field-label">Workout Category:</label>
+        <div id="gym-subtabs" class="subtab-row"></div>
+
+        <label class="field-label">Target Muscle / Workout Split:</label>
+        <div id="gym-chips" class="chip-row"></div>
+
+        <label class="field-label" for="gym-input">Workout Focus / Set Goal</label>
+        <input type="text" id="gym-input" class="text-input" value="Back & Chest Hypertrophy" placeholder="Write workout split or sets..." />
+      </div>
+
+      <!-- Guard Notice -->
+      <div class="guard-notice">
+        <span>🛡️</span>
+        <p><strong>Auto-Fullscreen Focus Guard:</strong> Starting the timer automatically enters Fullscreen mode and triggers an alarm + vibration if you exit fullscreen or switch tabs/apps.</p>
+      </div>
+
+      <!-- TIMER PRESETS -->
+      <div class="timer-config">
+        <label class="field-label">Quick Presets:</label>
+        <div id="preset-grid" class="preset-grid"></div>
+
+        <div class="extend-row">
+          <span class="field-label">Extend Time:</span>
+          <div class="extend-btns">
+            <button type="button" class="extend-btn" data-add="60">+ 1 min</button>
+            <button type="button" class="extend-btn" data-add="300">+ 5 min</button>
+            <button type="button" class="extend-btn" data-add="600">+ 10 min</button>
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <span class="preview-label">Selected Duration</span>
+          <div id="preview-time" class="preview-time">10:00</div>
+        </div>
+
+        <button id="start-focus-btn" class="btn start-btn">🚀 START FULLSCREEN FOCUS</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- 3. FULLSCREEN ACTIVE FOCUS SCREEN -->
+  <section id="focus-screen" class="screen">
+    <div class="focus-bg-glow"></div>
+    <div class="focus-content">
+      <div class="badge-row">
+        <span id="active-mode-badge" class="badge">STUDY</span>
+        <span id="active-sub-badge" class="badge secondary">Physics</span>
+      </div>
+
+      <h2 id="active-title" class="active-title">Physics - Rotational Motion</h2>
+      <p id="quote-text" class="quote-text">"Discipline is choosing between what you want now and what you want most."</p>
+
+      <div id="countdown-display" class="countdown-display">10:00</div>
+
+      <div class="focus-extend-row">
+        <button type="button" class="focus-add-btn" data-add="60">+ 1 min</button>
+        <button type="button" class="focus-add-btn" data-add="300">+ 5 min</button>
+        <button type="button" class="focus-add-btn" data-add="600">+ 10 min</button>
+      </div>
+
+      <div class="focus-controls">
+        <button id="pause-resume-btn" class="btn secondary-btn">Pause</button>
+        <button id="stop-focus-btn" class="btn danger-btn">End Session</button>
+      </div>
+    </div>
+
+    <!-- DISTRACTION WARNING OVERLAY -->
+    <div id="distraction-overlay" class="overlay hidden">
+      <div class="overlay-card danger">
+        <h2>⚠️ FOCUS BROKEN!</h2>
+        <p>You exited fullscreen or switched tabs/apps while the timer is active.</p>
+        <button id="return-fullscreen-btn" class="btn primary-btn">Return to Fullscreen</button>
+      </div>
+    </div>
+
+    <!-- TIME UP OVERLAY -->
+    <div id="complete-overlay" class="overlay hidden">
+      <div class="overlay-card success">
+        <h2>🎉 SESSION COMPLETE!</h2>
+        <p id="complete-summary">Great job! Your timer has finished.</p>
+        <button id="done-btn" class="btn primary-btn">Back to Dashboard</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL 1: ADD CUSTOM TAB / CHIP -->
+  <div id="add-tab-modal" class="modal hidden">
+    <div class="modal-card dark-modal">
+      <h3 id="add-tab-title">Add Custom Tab</h3>
+      <input type="text" id="custom-tab-name" class="text-input" placeholder="Tab / Split Name (e.g. Organic Chemistry)" />
+      <input type="text" id="custom-tab-goal" class="text-input" placeholder="Default Goal / Note (optional)" />
+      <div class="modal-actions">
+        <button type="button" id="save-custom-tab-btn" class="btn primary-btn">Add Tab</button>
+        <button type="button" id="cancel-custom-tab-btn" class="btn ghost-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: WINDOWS CLOCK STYLE "ADD NEW TIMER" -->
+  <div id="add-timer-modal" class="modal hidden">
+    <div class="modal-card win-modal">
+      <h3>Add new timer</h3>
+
+      <div class="time-picker-box">
+        <!-- Hours -->
+        <div class="picker-col">
+          <button type="button" class="arrow-btn" data-unit="h" data-dir="1">^</button>
+          <input type="number" id="pick-h" min="0" max="23" value="00" />
+          <button type="button" class="arrow-btn" data-unit="h" data-dir="-1">v</button>
+        </div>
+        <span class="colon">:</span>
+        <!-- Minutes -->
+        <div class="picker-col">
+          <button type="button" class="arrow-btn" data-unit="m" data-dir="1">^</button>
+          <input type="number" id="pick-m" min="0" max="59" value="00" />
+          <button type="button" class="arrow-btn" data-unit="m" data-dir="-1">v</button>
+        </div>
+        <span class="colon">:</span>
+        <!-- Seconds -->
+        <div class="picker-col">
+          <button type="button" class="arrow-btn" data-unit="s" data-dir="1">^</button>
+          <input type="number" id="pick-s" min="0" max="59" value="00" />
+          <button type="button" class="arrow-btn" data-unit="s" data-dir="-1">v</button>
+        </div>
+      </div>
+
+      <div class="timer-name-row">
+        <span class="edit-icon">📝</span>
+        <input type="text" id="new-timer-name" value="Timer (1)" />
+      </div>
+
+      <div class="win-actions">
+        <button type="button" id="save-new-timer-btn" class="win-save-btn">💾 Save</button>
+        <button type="button" id="cancel-new-timer-btn" class="win-cancel-btn">✕ Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
